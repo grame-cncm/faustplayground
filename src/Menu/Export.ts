@@ -6,6 +6,7 @@ import { EquivalentFaust } from "../EquivalentFaust";
 import { ExportLib } from "../ExportLib";
 import { Message } from "../Messages";
 import { Scene } from "../Scenes/SceneClass";
+import { TermsOfUse } from "../TermsOfUse";
 import { Utilitary } from "../Utilitary";
 import { ExportView } from "./ExportView";
 
@@ -35,6 +36,7 @@ export class Export {
         this.exportView.inputNameApp.onkeypress = (e: KeyboardEvent) => { if (e.which == 13) { this.renameScene() } };
         this.exportView.moreOptionDiv.addEventListener("click", () => { this.exportView.moreOptionDiv.style.display = "none"; this.exportView.lessOptionDiv.style.display = this.exportView.optionContainer.style.display = "block" }, false);
         this.exportView.lessOptionDiv.addEventListener("click", () => { this.exportView.moreOptionDiv.style.display = "block"; this.exportView.lessOptionDiv.style.display = this.exportView.optionContainer.style.display = "none" }, false);
+        this.exportView.termsOfUseLink.onclick = (e: Event) => { e.preventDefault(); TermsOfUse.show() };
     }
     // add options into select boxes
     addItem(id: string, itemText: string): void {
@@ -116,9 +118,22 @@ export class Export {
     *********************  HANDLE POST TO FAUST WEB  ********************
     ********************************************************************/
 
+    // Nothing is sent to the service before its terms of use are accepted;
+    // when they are declined, the export button is enabled again.
     exportPatch(event: Event, expor: Export) {
         this.exportView.exportButton.removeEventListener("click", this.eventExport)
         this.exportView.exportButton.style.opacity = "0.3";
+        TermsOfUse.confirm().then((accepted: boolean) => {
+            if (accepted) {
+                this.sendPatch(expor);
+            } else {
+                this.exportView.exportButton.addEventListener("click", this.eventExport)
+                this.exportView.exportButton.style.opacity = "1";
+            }
+        });
+    }
+
+    sendPatch(expor: Export) {
         var sceneName: string = Utilitary.currentScene.sceneName;
         if (sceneName == null || sceneName == "") {
             sceneName = "MonApplication";

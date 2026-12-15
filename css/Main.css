@@ -259,3 +259,70 @@ div#dialogue {
     margin-bottom: -1em;
     margin-top:1em;
 }
+/*terms of use of the compilation service*/
+div#termsOfUseOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1000;
+    background: rgba(0, 0, 0, 0.5);
+}
+div#termsOfUseDialog {
+    position: relative;
+    box-sizing: border-box;
+    margin: 5vh auto;
+    width: 90%;
+    max-width: 700px;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    padding: 1em 1.5em;
+    color: white;
+    background: rgb(209, 64, 80);
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.6);
+}
+div#termsOfUseCloseButton {
+    position: absolute;
+    top: 0.5em;
+    right: 0.5em;
+    width: 15px;
+    height: 15px;
+    background: url(../img/cross_close_menu.png) no-repeat 50%;
+    cursor: pointer;
+}
+div#termsOfUseTitle {
+    font-size: 1.2em;
+    margin: 0 1.5em 0.5em 0;
+}
+div#termsOfUseText {
+    overflow-y: auto;
+    font-size: 0.9em;
+    text-align: justify;
+    -webkit-user-select: text;
+    user-select: text;
+}
+div#termsOfUseText p {
+    margin: 0.6em 0;
+}
+div#termsOfUseButtons {
+    margin-top: 1em;
+    text-align: right;
+}
+button.termsOfUseButton {
+    border: 1px solid white;
+    background: transparent;
+    color: white;
+    min-height: 40px;
+    padding: 0 1.5em;
+    margin-left: 1em;
+    cursor: pointer;
+}
+button.termsOfUseAccept {
+    background: white;
+    color: rgb(209, 64, 80);
+}
+button.termsOfUseButton:hover {
+    box-shadow: 0 0 5px black;
+}

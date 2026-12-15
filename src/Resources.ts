@@ -86,6 +86,16 @@ export class Resources {
     invalidSceneName: string;
     successRenameScene: string;
 
+    //Terms of use of the compilation service (ExportView, TermsOfUse)
+    exportTermsNotice: string;
+    termsOfUseLink: string;
+    buttonDeclineTerms: string;
+    buttonAcceptTerms: string;
+    buttonCloseTerms: string;
+    termsOfUseTitle: string;
+    //paragraphs of the terms, the parts between ** are in bold
+    termsOfUseText: string[];
+
     //AccelerometerEditView
     curve1: string;
     curve2: string;

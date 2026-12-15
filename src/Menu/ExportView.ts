@@ -13,6 +13,7 @@ export class ExportView {
     moreOptionDiv: HTMLElement;
     lessOptionDiv: HTMLElement;
     optionContainer: HTMLElement;
+    termsOfUseLink: HTMLAnchorElement;
     initExportView(): HTMLElement {
 
         var exportContainer: HTMLElement = document.createElement("div");
@@ -145,12 +146,25 @@ export class ExportView {
 
         exportBottomButtonContainer.appendChild(exportButton);
 
+        // The code is sent to the compilation service: say so, with a link to its terms of use
+        var termsNotice: HTMLElement = document.createElement("p");
+        termsNotice.id = "exportTermsNotice";
+        termsNotice.textContent = Utilitary.messageResource.exportTermsNotice + " ";
+
+        var termsOfUseLink: HTMLAnchorElement = document.createElement("a");
+        termsOfUseLink.id = "termsOfUseLink";
+        termsOfUseLink.href = "#";
+        termsOfUseLink.textContent = Utilitary.messageResource.termsOfUseLink;
+        termsNotice.appendChild(termsOfUseLink);
+        this.termsOfUseLink = termsOfUseLink;
+
         optionContainer.appendChild(exportOptionTitle)
         optionContainer.appendChild(urlDiv);
         optionContainer.appendChild(exportChoiceDiv);
         exportOptionContainer.appendChild(moreOptionDiv);
         exportOptionContainer.appendChild(lessOptionDiv);
         exportOptionContainer.appendChild(optionContainer);
+        exportOptionContainer.appendChild(termsNotice);
         exportOptionContainer.appendChild(exportBottomButtonContainer);
 
         //////////////////////////// export Result

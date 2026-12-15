@@ -279,13 +279,11 @@ div#exportOptionContainer{
     float:left;
 }
 
+/*in the flow, above the terms of use notice that follows it*/
 div#moreOptionDiv {
-    top: 40%;
-    margin: 0px auto;
-    width: inherit;
+    margin: 1em auto;
     cursor: pointer;
     text-align: center;
-    position: absolute;
 }
 
 div#lessOptionDiv {
@@ -450,4 +448,17 @@ select#existingSceneSelectDrive {
     border: none;
     color: white;
     padding: 0.2em;
+}
+
+/*terms of use of the compilation service, in the export menu*/
+p#exportTermsNotice {
+    font-size: 0.8em;
+    opacity: 0.8;
+    margin: 1em 0 5em 0;
+    text-align: justify;
+}
+p#exportTermsNotice a {
+    font-size: 1em;
+    text-decoration: underline;
+    white-space: nowrap;
 }

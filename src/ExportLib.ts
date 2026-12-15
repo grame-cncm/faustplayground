@@ -12,6 +12,7 @@ export class ExportLib {
     // @source_code : Faust code to compile
     // @callback : function called once request succeeded
     // 				- @param : the sha key corresponding to source_code
+    // The service keeps the code in its cache: callers first ask TermsOfUse.confirm().
     static getSHAKey(exportUrl: string, name: string, source_code: string, callback: (shaKey: string) => any, errCallback?): void {
         var filename: string = name + ".dsp";
         var file: File = new File([source_code], filename);

@@ -42,6 +42,7 @@ the code still exists; check it in the browser (see "Check" below).
 | `src/Modules/` | a Faust module: its DSP node, its interface, its view |
 | `src/Menu/` | the menus: library, load, save, edit, export, accelerometer |
 | `src/ExportLib.ts` | requests to the FaustWeb service to build Android or other applications |
+| `src/TermsOfUse.ts` | terms of use of the FaustWeb service, asked before any code is sent (once per version, key `FaustPlaygroundTermsOfUse` in localStorage); their text is `termsOfUseText` in `resources/` |
 | `src/Resources.ts`, `resources/` | interface texts, `resources_fr-FR.json` and `resources_en-EN.json` |
 | `public/faust-modules/` | the Faust modules of the library: `generators/`, `effects/`, `combined/`, listed in `index.json` |
 | `public/json/` | the example scenes of the "Load" menu, regular and precompiled |
